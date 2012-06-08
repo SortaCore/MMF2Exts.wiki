@@ -25,34 +25,34 @@ Feel free to make changes that do nothing but stop Visual Studio coming up with 
 > size_t s = (size_t)d;
 
 5. Efficiency changes **are** edits
-A change like this is known as an "efficiency edit"
-> q = 0;
-> do_stuff(q);
-> q += 1;
-> // Edit for efficiency
-> q = 0;
-> do_stuff(q);
-> ++q;
+A change like this is known as an "efficiency edit":
+`q = 0;
+do_stuff(q);
+q += 1;
+// Edit for efficiency
+q = 0;
+do_stuff(q);
+++q;`
 You should ask the author for permission of this edit. Some developers do not know that tiny efficency changes like:
-> int i[2], j[2] = {0,0}, k = 0;
-> while(k < 2)
->     j = i[k++];
-> // Efficency change which will not reflect the original's purpose
-> int i[2], j[2] = {0,0}, k = 0;
-> while(k < 2)
->     j = i[++k];
+`int i[2], j[2] = {0,0}, k = 0;
+while(k < 2)
+    j = i[k++];
+// Efficency change which will not reflect the original's purpose
+int i[2], j[2] = {0,0}, k = 0;
+while(k < 2)
+    j = i[++k];`
 So efficiency edits should be done with care and permission.
 
 6. Formatting whitespace does not require permission
 You are permitted to edit whitespace formatting of extensions for clarity, without permission. Please ensure you edit the entire project to that format (partial file changes will not be accepted).
 Tabbing should be consistent; generally developers prefer 4 spaces. However, you must retain the author's tab size or request permission to change it.
-> a+=b;
-> // Whitespace edit for readability/clarity
-> a += b;
+`a+=b;
+// Whitespace edit for readability/clarity
+a += b;`
 Capitalisation of variables, though, should not be modified without author's permission; as chief contributor, it is their code and you must respect their methods.
-> a+=b;
-> // Pointless capitalisation edit (and a sign of a superiority complex)
-> A+=B;
+`a+=b;
+// Pointless capitalisation edit (and a sign of a superiority complex)
+A+=B;`
 The author will find it difficult to improve their project if someone has modified all the capitalisation.
 
 7. Update to EDIF/DarkEDIF
@@ -69,34 +69,42 @@ If any of these rules are broken, open an issue (or contact Phi on ClickConverse
 ***
 # List of extensions
 Without further ado, here is a quick list of the projects:
+
 ## MMF2SDK
 The original, official SDK. This SDK _may_ compile under a C compiler. Not Unicode compatible; see MMF2SDK Unicode SDK.
+
 ### Blank MMFSDK
 This project is a template for anyone who wants to use the MMF2SDK. Should only be modified in case of bugs in the supplied MMF2SDK, or if there is a code demonstration that is needed in most extensions. Keep it compatible with C if it is originally compatible.
+
 ### CDAudio
 The CD-Audio object interacts with the CD drive and uses MDI to access its playing compatibility, allowing you to open files that have *.cda extensions when you view the CD contents under Windows Explorer. Slightly old.
 Possible updates:
-* Drive selection (currently only the primary CD drive may be accessed)
+* Drive selection (currently only the primary CD drive may be accessed).
+
 ### Download
 The original Download object, featured in many applications, limited to 4 slots downloading at a time. The Download++ object, under rSDK, is an improvement of this object. Only edit this object's code for readability; efficiency and regular edits are not permitted without author permission, and should be done to Download++ instead.
-Possible improvements:
-_Only improve with author permission; see Download++_
+
+Possible upgrades:
+**Edit Download++ for anything but bug fixes and author permission.**
 * Pauses MMF2 app while download starts
 * Increase number of slots
-EDIT DOWNLOAD++ FOR NON-BUG FIXES.
 
 ## MMF2SDK_Unicode
 Official SDK for Unicode compatibility. Same style as MMF2SDK. Uses "TCHAR" variables, which evaluate to 2 byte characters in Unicode solution configurations, and 1-byte characters in regular solution configurations. You may also be interested in rSDK - Tab Control project, as it also is Unicode.
+
 ### Simple Control
 The Simple Control is a plain editbox, given as an example to the MMF2 Unicode SDK.
 
-## Blank rSDK
+## rSDK
 Revised SDK created by Jamie McLaughlin, well-known extension developer who formed the Aquadasoft coding group (now known as LeDev). He first worked in freelance programming and has since been hired by Clickteam. Currently he is working on some MMF2 exporters and MMF3.
 The rSDK was very maintained, and heavily uses #define macros. The author released EDIF SDK later and recommends that in its stead. Not designed for Unicode originally, but TabControl shows how it can be done.
+
 ### Blank rSDK
 A template rSDK included with the rSDK.
+
 ### Download++
 A modification of the MMF2SDK Download object. Features 32 slots as opposed to the original 4. Besides that, not much modification. Was meant as an update to Download object, and was started on with rSDK, but a series of compiling errors (now removed) stopped the development.
+
 Possible upgrades:
 * Pauses MMF2 app while starting download; a thread could be booted to run the connection process.
 * Variable number of slots
@@ -112,6 +120,7 @@ Possible upgrades:
 
 ### OpenCV collection
 A collection of objects designed to receive input from the webcam and microphone. The OpenCV library may be downloaded very easily from a Google search, and there is plenty to work on for this collection.
+
 Possible upgrades:
 * Lots. (expand this list)
 
