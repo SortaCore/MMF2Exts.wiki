@@ -4,6 +4,7 @@ The MMF2Exts repository is a collection of extensions freely available for editi
 # Rules for editing:
 1. Backwards compatibility
 When improving an extension, please ensure backwards-compatibility. If someone installs your improved extension and cannot open their MFAs, you have failed this rule and it is very likely your improvements will be reversed. Open an issue if an edit which disobeys this rule occurs.
+
 2. Ideas must be approved; bugs must be squashed.
 Old SDK extensions, such as CD-Audio, should not be modified without the author's permission.
 If you are repairing a bug, you do not need permission, although you **must** ensure this does not create new issues. If you notice a bug, you should either fix it (if you know how) or open an issue for other developers.
