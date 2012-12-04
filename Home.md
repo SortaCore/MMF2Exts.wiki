@@ -3,5 +3,5 @@ The MMF2Exts repository is a collection of extensions freely available for editi
 ***
 
 **Links:**
-* **[Editing Rules](Rules-for-editing)**
-* [Extension list](List-of-extensions)
+* **[Editing Rules](./Rules-for-editing)**
+* [Extension list](./List-of-extensions)
