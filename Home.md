@@ -39,7 +39,7 @@ A change like this is known as an "efficiency edit":
     ++q;
 ```
 You should ask the author for permission of this edit. Some developers do not know that tiny efficency changes like:
-```
+```cpp
     // Original
     int i[2], j[2] = {0,0}, k = 0;
     while(k < 2)
