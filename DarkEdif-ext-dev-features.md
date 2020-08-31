@@ -45,7 +45,7 @@ Only active during Editor builds.
 If `JSON_COMMENT_MACRO` is defined, the extension description (or "comment") is put in a `sprintf_s()`, with the parameter list set to the content of `JSON_COMMENT_MACRO`.  
 `JSON_COMMENT_MACRO` is usually defined in Common.h. As the parameters will be evaluated at runtime, it's worth double-checking them against the [sprintf parameter list](https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/sprintf-sprintf-l-swprintf-swprintf-l-swprintf-l?view=vs-2019).  
   
-An example can be seen in Bluewing Client ([Common.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/Common.h), (DarkExt.json)[https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/DarkExt.json]) and Bluewing Server ((Common.h)[https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/Common.h], (DarkExt.json)[https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/DarkExt.json]).
+An example can be seen in Bluewing Client ([Common.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/Common.h), [(DarkExt.json](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/DarkExt.json) and Bluewing Server ([Common.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/Common.h), [DarkExt.json](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/DarkExt.json)).
 
 #### Fusion debugger access  
 Accessed via `DarkEdif::FusionDebugger`, and meant to be used with [lambda functions](https://docs.microsoft.com/en-us/cpp/cpp/lambda-expressions-in-cpp?view=vs-2019), otherwise known as anonymous functions.  
@@ -56,7 +56,9 @@ See examples Bluewing Client (Extension.cpp, Extension.h), and Bluewing Server (
 DarkEdif uses a pre-build standalone tool (and in non-Windows platforms, also a post-build standalone tool) programmed in C#. This tool is currently not open-source.
 
 ## SDK Updater
-The SDK updater currently always activates; but no message box or display change is done until you call `RunUpdateNotifs()`, which is normally done inside `EditorDisplay()`. The updater can be [disabled or modified](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#how-do-i-change-updater-settings) by the Fusion user's DarkEdif.ini file.  
+The SDK updater is activated by adding `RunUpdateNotifs()` in Edittime.cpp, which is normally done inside `EditorDisplay()`. When this function is added, the PROPS file will automatically define `USE_DARKEDIF_UPDATE_CHECKER=1`.
+
+The updater can be [disabled or modified](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#how-do-i-change-updater-settings) by the Fusion user's DarkEdif.ini file; your DarkEdif.ini also affects the updater, like it does every other DarkEdif feature.  
 
 It's worth noting that this check is sent under basic HTTP 1.1, not HTTPS, as adding an encryption library to every DarkEdif extension would bloat extensions unnecessarily.
 
