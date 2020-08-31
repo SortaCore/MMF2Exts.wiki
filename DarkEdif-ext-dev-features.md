@@ -46,7 +46,7 @@ Only active during Editor builds.
 If `JSON_COMMENT_MACRO` is defined, the extension description (or "comment") is put in a `sprintf_s()`, with the parameter list set to the content of `JSON_COMMENT_MACRO`.  
 `JSON_COMMENT_MACRO` is usually defined in Common.h. As the parameters will be evaluated at runtime, it's worth double-checking them against the [sprintf parameter list](https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/sprintf-sprintf-l-swprintf-swprintf-l-swprintf-l?view=vs-2019).  
   
-An example can be seen in Bluewing Client ([Common.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/Common.h), [DarkExt.json](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/DarkExt.json) and Bluewing Server ([Common.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/Common.h), [DarkExt.json](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/DarkExt.json)).
+An example can be seen in Bluewing Client ([Common.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/Common.h), [DarkExt.json](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/DarkExt.json)) and Bluewing Server ([Common.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/Common.h), [DarkExt.json](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/DarkExt.json)).
 
 #### Fusion debugger access  
 Accessed via `DarkEdif::FusionDebugger`, and meant to be used with [lambda functions](https://docs.microsoft.com/en-us/cpp/cpp/lambda-expressions-in-cpp?view=vs-2019), otherwise known as anonymous functions.  
