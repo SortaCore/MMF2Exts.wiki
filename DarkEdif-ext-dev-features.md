@@ -16,8 +16,9 @@ The [DarkEdif Template](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEd
 On related note, the Ext.def file has been removed, as now the `#pragma DllExportHint` to make the function visible to Fusion. The runtime has also been minified.
 
 #### Check that JSON and C++ parameters match
-This is done by C++ template metaprogramming, with message boxes shown when object is created in Run Application and built EXEs. It is only active in Debug and Debug Unicode builds.  
-It can be disabled by defining `FAST_ACE_LINK` in project properties, but this is strongly discouraged, as Fusion limits the parameter types that can be used to specific types, and trying to "trick" the SDK to letting you use the wrong types is a recipe for crashes.
+This is done by C++ template metaprogramming, with message boxes shown when object is created in Run Application and built EXEs. It is only active in Debug and Debug Unicode builds.
+
+It can be disabled by defining `FAST_ACE_LINK` in project properties, but this is strongly discouraged, as Fusion limits the parameter types that can be used to very specific types, and trying to "trick" the SDK to letting you use the wrong types is will cause crashes from the processor reading wrong CPU registers.
 
 #### JSON minifier
 As only some parts of the JSON are read by the SDK at runtime, the SDK features a JSON minifier, which is *automatic*.  
