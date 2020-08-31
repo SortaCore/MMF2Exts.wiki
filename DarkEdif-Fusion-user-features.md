@@ -62,13 +62,13 @@ When an update is available, the updater will modify the extension's icon in the
 The popup can feature a Yes/No button to open a URL in your default browser; the URL is set by the extension's developer. When the popup is closed, it will only pop up again when you stop using the extension (as in, all MFAs using it are closed), and then start using the extension again.
 
 In built EXEs and Run Application, no changes are made to the display; the update check isn't run, and in fact the code for it isn't even in the built EXEs at all.  
-For more details, see [here](https://soonalink).
+For more details, see [here](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-ext-dev-features#sdk-updater).
 
 ## What does it send to the server?
 The updater passes no personal information; only the extension name, version, SDK version, and whether it was built in debug mode or not. (For the paranoid, feel free to [check](https://github.com/SortaCore/MMF2Exts/search?q=DarkEdif%3A%3ASDKUpdater%3A%3ARunUpdateNotifs).)
 
 ## How do I change updater settings?
 You can modify how the updater functions to an extent; you can:
-* disable the updater for specific extensions, or all of them (see (here)[#disableupdatecheckfor])
-* disable popups for major updates (see (here)[#msgboxformajorupdate])
-* enable popups for minor updates so you can see the minor update changelog (see (here)[#msgboxforminorupdate])
+* disable the updater for specific extensions, or all of them (see (here)[https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#disableupdatecheckfor])
+* disable popups for major updates (see (here)[https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#msgboxformajorupdate])
+* enable popups for minor updates so you can see the minor update changelog (see (here)[https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#msgboxforminorupdate])
