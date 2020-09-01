@@ -21,9 +21,9 @@ Languages = UK English; French
 The leftmost language is looked for first in the extension's JSON file, then the second, etc.  
 If none of the preferred languages match, then the first in the extension's JSON is used.
 
-TODO: Image demonstrating language change
+![Image demonstrating language switch to French](https://github.com/SortaCore/MMF2ExtsWiki/blob/master/TranslationDemo.png)
 
-#### Advanced:
+#### Advanced INI settings:
 ##### DisableUpdateCheckFor
 This is a semicolon-delimited list of extensions:  
 ```ini
@@ -44,7 +44,7 @@ Set it to `true` or `false`. Default is `true`.
 Tells the SDK updater whether to create a pop-up box for major updates.  
 The icon of the extension will change in frame significantly, whether the message box is turned off or not.
 
-TODO: Image demonstrating change
+![Major update message box and icon change demo](https://github.com/SortaCore/MMF2ExtsWiki/blob/master/ExtUpdateDetector_MajorUpdate.png)
 
 ##### MsgBoxForMinorUpdate
 Set it to `true` or `false`. Default is `false`.
@@ -52,7 +52,7 @@ Set it to `true` or `false`. Default is `false`.
 Tells the SDK updater to create a pop-up box for minor updates. By default, this is `false`, and only major updates will create a message box.  
 The icon of the extension will change in frame.  
 
-TODO: Image demonstrating change
+![Minor update icon change demo](https://github.com/SortaCore/MMF2ExtsWiki/blob/master/ExtUpdateDetector_MinorUpdate.png)
 
 ### SDK updater
 The SDK updater contacts a server to check if the extension is the latest version.
