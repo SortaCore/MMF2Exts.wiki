@@ -69,6 +69,6 @@ The updater passes no personal information; only the extension name, version, SD
 
 ## How do I change updater settings?
 You can modify how the updater functions to an extent; you can:
-* disable the updater for specific extensions, or all of them (see (here)[https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#disableupdatecheckfor])
-* disable popups for major updates (see (here)[https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#msgboxformajorupdate])
-* enable popups for minor updates so you can see the minor update changelog (see (here)[https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#msgboxforminorupdate])
+* disable the updater for specific extensions, or all of them (see [here](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#disableupdatecheckfor))
+* disable popups for major updates (see [here](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#msgboxformajorupdate))
+* enable popups for minor updates so you can see the minor update changelog (see [here](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#msgboxforminorupdate))
