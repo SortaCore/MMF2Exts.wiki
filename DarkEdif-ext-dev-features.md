@@ -56,10 +56,10 @@ See examples Bluewing Client (Extension.cpp, Extension.h), and Bluewing Server (
   
 DarkEdif uses a pre-build standalone tool (and in non-Windows platforms, also a post-build standalone tool) programmed in C#. This tool is currently not open-source.
 
-## SDK Updater
-The SDK updater is activated by adding `RunUpdateNotifs()` in Edittime.cpp, which is normally done inside `EditorDisplay()`. When this function is added, the PROPS file will automatically define `USE_DARKEDIF_UPDATE_CHECKER=1`.
+## SDK update checker
+The SDK update checker is activated by adding `RunUpdateNotifs()` in Edittime.cpp, which is normally done inside `EditorDisplay()`. When this function is added, the PROPS file will automatically define `USE_DARKEDIF_UPDATE_CHECKER=1`.
 
-The updater can be [disabled or modified](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#how-do-i-change-updater-settings) by the Fusion user's DarkEdif.ini file; your DarkEdif.ini also affects the updater, like it does every other DarkEdif feature.  
+The update checker can be [disabled or modified](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#how-do-i-change-the-update-checker-settings) by the Fusion user's DarkEdif.ini file; your DarkEdif.ini also affects the update checker, like it does every other DarkEdif feature.  
 
 It's worth noting that this check is sent under basic HTTP 1.1, not HTTPS, as adding an encryption library to every DarkEdif extension would bloat extensions unnecessarily.
 
@@ -72,7 +72,7 @@ Details sent:
 The URL queried will look up an internal database, and either report no update, a minor update, a major update, or an error. Updates are set to major or minor by the extension developer, and a major one normally indicates a crash or otherwise important fix/improvement.
   
 All serious errors are reported to the user. More errors are reported to testers and extension developers, who are detected by the page via the version they're using and the project configuration, respectively.  
-If built in Debug configuration, the SDK version is compared against the latest and an DarkEdif SDK version check is done an extension version check.
+If built in Debug configuration, the SDK version is compared against the latest and an DarkEdif SDK version check is done too, to report if the DarkEdif SDK is out of date and the extension will be missing SDK fixes.
 
 TODO: Expand
 
