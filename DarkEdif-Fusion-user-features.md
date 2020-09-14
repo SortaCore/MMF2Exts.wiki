@@ -57,17 +57,17 @@ The icon of the extension will change in frame.
 ### SDK updater
 The SDK updater contacts a server to check if the extension is the latest version.
 
-## What does it do?
+#### What does it do?
 When an update is available, the updater will modify the extension's icon in the frame editor, and for major updates, will create a popup with details of what the updates change about the extension.  
 The popup can feature a Yes/No button to open a URL in your default browser; the URL is set by the extension's developer. When the popup is closed, it will only pop up again when you stop using the extension (as in, all MFAs using it are closed), and then start using the extension again.
 
 In built EXEs and Run Application, no changes are made to the display; the update check isn't run, and in fact the code for it isn't even in the built EXEs at all.  
 For more details, see [here](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-ext-dev-features#sdk-updater).
 
-## What does it send to the server?
-The updater passes no personal information; only the extension name, version, SDK version, and whether it was built in debug mode or not. (For the paranoid, feel free to [check](https://github.com/SortaCore/MMF2Exts/search?q=DarkEdif%3A%3ASDKUpdater%3A%3ARunUpdateNotifs).)
+#### What does it send to the server?
+The updater passes the extension name, extension version, SDK version, and whether it was built in debug mode or not. (For the paranoid, feel free to [check](https://github.com/SortaCore/MMF2Exts/search?q=DarkEdif%3A%3ASDKUpdater%3A%3ARunUpdateNotifs).)
 
-## How do I change updater settings?
+#### How do I change updater settings?
 You can modify how the updater functions to an extent; you can:
 * disable the updater for specific extensions, or all of them (see [here](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#disableupdatecheckfor))
 * disable popups for major updates (see [here](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#msgboxformajorupdate))
