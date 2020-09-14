@@ -65,7 +65,7 @@ In built EXEs and Run Application, no changes are made to the display; the updat
 For more details, see [here](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-ext-dev-features#sdk-updater).
 
 #### What does it send to the server?
-The updater passes the extension name, extension version, SDK version, and whether it was built in debug mode or not. (For the paranoid, feel free to [check](https://github.com/SortaCore/MMF2Exts/search?q=DarkEdif%3A%3ASDKUpdater%3A%3ARunUpdateNotifs).)
+The updater passes the extension name, extension version, SDK version, and whether it was built in debug mode or not. (For the paranoid, feel free to [check](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Lib/Shared/DarkEdif.cpp#:~:text=GET%20/storage/).)
 
 #### How do I change updater settings?
 You can modify how the updater functions to an extent; you can:
