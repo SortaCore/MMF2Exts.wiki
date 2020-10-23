@@ -24,16 +24,16 @@ It can be disabled by defining `FAST_ACE_LINK` in project properties, but this i
 As only some parts of the JSON are read by the SDK at runtime, the SDK features a JSON minifier, which is *automatic*.  
 Whenever you build for Runtime or Runtime Unicode, a tool runs before compilation starts. In the tool:
 1. DarkExt.json, Extension.cpp, and Extension.h have their modified dates read.
-2. DarkExt.PostMinify.json is looked for  
-   If found, the date stored in the first line is compared against the most recent out of the three files above. If the date is lesser - a change has been made - then the PostMinify JSON is regenerated again.  
-   If not found, the PostMinify JSON will be generated again.  
+2. DarkExt.PostMinify.json is looked for.  
+   If not found, the PostMinify JSON will be generated.  
+   If found, the date stored in the first line is compared against the most recent out of the three files in step 1. If the date is lesser - i.e. a change has been made to one of those - then the PostMinify JSON is regenerated again.  
 3. DarkExt.json is read, and all parts not used by Runtime will be stripped and put in DarkExt.PostMinify.json.  
   
-The minifier works like this:  
-* Comments removed
+The JSON minifier works like this:  
+* Comments are removed
 * All whitespace outside of text will be removed
-* Actions, Conditions, Expressions titles and parameters names removed; the types are kept, as well as the Triggered property for conditions
-* Properties' names are used by EDITDATA reading functions; at least in this version of DarkEdif.
+* Actions, Conditions, Expressions titles and parameters names removed; the parameter/return types are kept, as well as the Triggered property for conditions
+* Properties' names are used by EDITDATA reading functions (at least in this version of DarkEdif), so they are kept.
 * Any other language bar the first one is stripped entirely  
   
 The PostMinify JSON is handled separately in [json.cpp](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Lib/Shared/json.cpp) (see the end of the file) and is expected to be in minified format during Runtime compilation by the resource compiler.
