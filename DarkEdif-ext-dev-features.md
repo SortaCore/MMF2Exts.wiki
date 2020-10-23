@@ -52,7 +52,7 @@ An example can be seen in Bluewing Client ([Common.h](https://github.com/SortaCo
 Accessed via `DarkEdif::FusionDebugger`, and meant to be used with [lambda functions](https://docs.microsoft.com/en-us/cpp/cpp/lambda-expressions-in-cpp?view=vs-2019), otherwise known as anonymous functions.  
 The feature is activated by definition `USE_DARKEDIF_FUSION_DEBUGGER`, which is set automatically by the DarkEdifPreBuildTool, when FusionDebugger is detected inside Extension.cpp.
 
-See examples Bluewing Client (Extension.cpp, Extension.h), and Bluewing Server (Extension.cpp, Extension.h).  
+See examples Bluewing Client ([Extension.cpp](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/Extension.cpp), [Extension.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/Extension.h)), and Bluewing Server ([Extension.cpp](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/Extension.cpp), [Extension.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/Extension.h)).  
   
 DarkEdif uses a pre-build standalone tool (and in non-Windows platforms, also a post-build standalone tool) programmed in C#. This tool is currently not open-source.
 
@@ -77,7 +77,48 @@ If built in Debug configuration, the SDK version is compared against the latest 
 TODO: Expand
 
 ### INI for code FusionSDKConfig.ini
-FusionSDKConfig.ini
-TODO...
+In the repository folder, you can add a FusionSDKConfig.ini file. Several items in FusionSDK.props look for this INI file and read settings from it during the project load or build process. The file should be UTF-8 with Unix (LF) line endings.  
+Spaces around the "=" are permitted, and you can use "; comment" comments.
 
+#### INI group Global
+##### PDB during release builds
+PDBs come in two flavours:  
+* Stripped debug symbols with just function names/addresses.  
+* Full debug symbols, with the entire code file.
+
+Debug/DU builds always have full PDB files, as the less information the less accurate a debugging of that code.
+Without even stripped symbols, a crash cannot be stepped backwards from the crash function to the function that called it, and so on, which makes debugging harder.  
+It should be noted a Debug/DU build can be used in place of Edittime/EU or Runtime/RU.
+
+`MakePDBDuringReleaseBuild = true|false`  
+If this setting is false (default):  
+* Debug/DU: full PDB built, allowing best debugging experience.  
+* Edittime/EU and Runtime/EU: no PDBs built.
+
+If this setting is true:  
+* Debug/DU: full PDB built, allowing best debugging experience.  
+* Edittime/EU, Runtime/RU: both stripped and full built, increasing the MFX size mildly.  
+
+PDBs allow an end user to debug with Visual Studio. You can safely distribute the stripped PDB without giving away your source code.
+A full PDB will have a name like "**ExtName**_Full.pdb", a stripped one will be "**ExtName**.pdb".
+
+##### Disable Windows XP compatibility
+`WindowsXPCompatibility = true|false`  
+If true, it will cause Windows XP+ compatible compiler.  
+If false, it will cause a fancy Vista+ compiler to be used instead.  
+By default, it is true, if the Windows XP compatibility toolset is installed.
+
+##### Run static code analysis on build
+`RunStaticCodeAnalysis = true|false|debugonly`  
+If true, forces toolset to non-XP, and enables other static analysis settings, so Code Analysis will run during build, after all files are compiled.  
+If the setting is "debugonly", those changes will only apply during Debug and Debug Unicode builds.
+
+For advanced C++ developers, you can add more static analysis annotations to your project, so the analysis tool can look for more mistakes and understand your code better.Look into [SAL code annotation](https://docs.microsoft.com/en-us/cpp/code-quality/using-sal-annotations-to-reduce-c-cpp-code-defects?view=vs-2019), but be aware that it's MSVC compiler and so the annotations will not compile outside of Windows builds.  
+It is recommended to not use static code analysis constantly.
+
+
+##### Echo all defines from props file during build
+Only necessary during FusionSDK.props file debugging, so not for ext devs.  
+`EchoAllDefinesFromPropsFileDuringBuild = true|false`  
+If true, dumps the FusionSDK.props's #defines (the /D commandlines) into Output window.
 
