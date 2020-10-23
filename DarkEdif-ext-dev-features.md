@@ -2,7 +2,7 @@
 
 This page is a breakdown of extension developer's features, including those added silently, those activated by tools or keywords, and more "hidden" options.
 
-### Passive features
+## Passive features
 It includes all the features of Edif and some extra, including:
 * Multi-language JSON file  
 See Bluewing Server's [JSON](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/DarkExt.json) for example; search for "French".
@@ -15,12 +15,12 @@ All unnecessary editor functions have been removed from compilation; in most cas
 The [DarkEdif Template](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/DarkEdif%20Template/) still has examples for all functions removed if you need them; uncomment and they'll work.  
 On related note, the Ext.def file has been removed, as now the `#pragma DllExportHint` to make the function visible to Fusion. The runtime has also been minified.
 
-#### Check that JSON and C++ parameters match
+### Check that JSON and C++ parameters match
 This is done by C++ template metaprogramming, with message boxes shown when object is created in Run Application and built EXEs. It is only active in Debug and Debug Unicode builds.
 
 It can be disabled by defining `FAST_ACE_LINK` in project properties, but this is strongly discouraged, as Fusion limits the parameter types that can be used to very specific types, and trying to "trick" the SDK to letting you use the wrong types is will cause crashes from the processor reading wrong CPU registers.
 
-#### JSON minifier
+### JSON minifier
 As only some parts of the JSON are read by the SDK at runtime, the SDK features a JSON minifier, which is *automatic*.  
 Whenever you build for Runtime or Runtime Unicode, a tool runs before compilation starts. In the tool:
 1. DarkExt.json, Extension.cpp, and Extension.h have their modified dates read.
@@ -38,17 +38,17 @@ The minifier works like this:
   
 The PostMinify JSON is handled separately in [json.cpp](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Lib/Shared/json.cpp) (see the end of the file) and is expected to be in minified format during Runtime compilation by the resource compiler.
 
-### Active features
+## Active features
 The following is a list of all features that must be activated by the extension developer.  
 
-#### Extension description defined at runtime
+### Extension description defined at runtime
 Only active during Editor builds.  
 If `JSON_COMMENT_MACRO` is defined, the extension description (or "comment") is put in a `sprintf_s()`, with the parameter list set to the content of `JSON_COMMENT_MACRO`.  
 `JSON_COMMENT_MACRO` is usually defined in Common.h. As the parameters will be evaluated at runtime, it's worth double-checking them against the [sprintf parameter list](https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/sprintf-sprintf-l-swprintf-swprintf-l-swprintf-l?view=vs-2019).  
   
 An example can be seen in Bluewing Client ([Common.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/Common.h), [DarkExt.json](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Client/DarkExt.json)) and Bluewing Server ([Common.h](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/Common.h), [DarkExt.json](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/DarkExt.json)).
 
-#### Fusion debugger access  
+### Fusion debugger access  
 Accessed via `DarkEdif::FusionDebugger`, and meant to be used with [lambda functions](https://docs.microsoft.com/en-us/cpp/cpp/lambda-expressions-in-cpp?view=vs-2019), otherwise known as anonymous functions.  
 The feature is activated by definition `USE_DARKEDIF_FUSION_DEBUGGER`, which is set automatically by the DarkEdifPreBuildTool, when FusionDebugger is detected inside Extension.cpp.
 
@@ -56,7 +56,7 @@ See examples Bluewing Client ([Extension.cpp](https://github.com/SortaCore/MMF2E
   
 DarkEdif uses a pre-build standalone tool (and in non-Windows platforms, also a post-build standalone tool) programmed in C#. This tool is currently not open-source.
 
-## SDK update checker
+### SDK update checker
 The SDK update checker is activated by adding `RunUpdateNotifs()` in Edittime.cpp, which is normally done inside `EditorDisplay()`. When this function is added, the PROPS file will automatically define `USE_DARKEDIF_UPDATE_CHECKER=1`.
 
 The update checker can be [disabled or modified](https://github.com/SortaCore/MMF2Exts/wiki/DarkEdif-Fusion-user-features#how-do-i-change-the-update-checker-settings) by the Fusion user's DarkEdif.ini file; your DarkEdif.ini also affects the update checker, like it does every other DarkEdif feature.  
@@ -80,8 +80,7 @@ TODO: Expand
 In the repository folder, you can add a FusionSDKConfig.ini file. Several items in FusionSDK.props look for this INI file and read settings from it during the project load or build process. The file should be UTF-8 with Unix (LF) line endings.  
 Spaces around the "=" are permitted, and you can use "; comment" comments.
 
-#### INI group Global
-##### PDB during release builds
+#### PDB during release builds
 PDBs come in two flavours:  
 * Stripped debug symbols with just function names/addresses.  
 * Full debug symbols, with the entire code file.
@@ -93,7 +92,7 @@ It should be noted a Debug/DU build can be used in place of Edittime/EU or Runti
 `MakePDBDuringReleaseBuild = true|false`  
 If this setting is false (default):  
 * Debug/DU: full PDB built, allowing best debugging experience.  
-* Edittime/EU and Runtime/EU: no PDBs built.
+* Edittime/EU and Runtime/RU: no PDBs built.
 
 If this setting is true:  
 * Debug/DU: full PDB built, allowing best debugging experience.  
@@ -102,22 +101,22 @@ If this setting is true:
 PDBs allow an end user to debug with Visual Studio. You can safely distribute the stripped PDB without giving away your source code.
 A full PDB will have a name like "**ExtName**_Full.pdb", a stripped one will be "**ExtName**.pdb".
 
-##### Disable Windows XP compatibility
+#### Disable Windows XP compatibility
 `WindowsXPCompatibility = true|false`  
 If true, it will cause Windows XP+ compatible compiler.  
 If false, it will cause a fancy Vista+ compiler to be used instead.  
 By default, it is true, if the Windows XP compatibility toolset is installed.
 
-##### Run static code analysis on build
+#### Run static code analysis on build
 `RunStaticCodeAnalysis = true|false|debugonly`  
 If true, forces toolset to non-XP, and enables other static analysis settings, so Code Analysis will run during build, after all files are compiled.  
 If the setting is "debugonly", those changes will only apply during Debug and Debug Unicode builds.
 
-For advanced C++ developers, you can add more static analysis annotations to your project, so the analysis tool can look for more mistakes and understand your code better.Look into [SAL code annotation](https://docs.microsoft.com/en-us/cpp/code-quality/using-sal-annotations-to-reduce-c-cpp-code-defects?view=vs-2019), but be aware that it's MSVC compiler and so the annotations will not compile outside of Windows builds.  
-It is recommended to not use static code analysis constantly.
+For advanced C++ developers, you can add more static code analysis annotations to your project, so the analysis tool can look for more subtle mistakes (e.g. a missing error check), and understand your code better. Look into [SAL code annotation](https://docs.microsoft.com/en-us/cpp/code-quality/using-sal-annotations-to-reduce-c-cpp-code-defects?view=vs-2019), but be aware that it's MSVC compiler and so the annotations will not compile outside of Windows builds.  
+It is recommended to not use static code analysis constantly if you're on Windows XP, but as a pre-release run.
 
 
-##### Echo all defines from props file during build
+#### Echo all defines from props file during build
 Only necessary during FusionSDK.props file debugging, so not for ext devs.  
 `EchoAllDefinesFromPropsFileDuringBuild = true|false`  
 If true, dumps the FusionSDK.props's #defines (the /D commandlines) into Output window.
