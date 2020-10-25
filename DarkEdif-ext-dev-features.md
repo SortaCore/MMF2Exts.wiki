@@ -123,6 +123,24 @@ This is incompatible with Edit And Continue debugging, so it is off by default i
 
 It should be noted that if you're compiling multiple projects/project configurations, with multiprocessor off, you will still get multiple compiler processes running, one for each project + project configuration.
 
+#### Use link-time code generation
+`UseLinkTimeCodeGeneration = true|false`  
+Default false. Only affects release builds (Edittime/EU, Runtime/RU).
+
+When set to true, enables Whole Program Optimisation/Link Time Code Generation on the destination projects. This will further optimise the code's speed, possibly making it larger by speed improvements, or smaller by removing redundant code.
+
+Most effective when multiple libraries are in use by your extension.
+
+#### Make the MFX smaller
+`FavorSizeOrSpeed = speed|size|size_redist`  
+Note this setting only applies to release builds (Edittime/EU, Runtime/RU).  
+* If set to "speed", the code is set to be larger, and faster. This is the default.  
+* If set to "size", the code is set to be smaller and slower.  
+* If set to "size_redist", the code is set to be even smaller, but slower, and have a dependency on VS Runtime Redistributable.
+
+The VS Redistributable you need is based on your Visual Studio version, x86 variant:  
+* VS 2019: Redistributable is [here](https://visualstudio.microsoft.com/downloads/) in downloads under Other Tools, or download directly [here](https://aka.ms/vs/16/release/VC_redist.x86.exe).  
+* VS 2017: Redistributable is [here](https://visualstudio.microsoft.com/vs/older-downloads/) under Other Tools, or download directly [here](https://aka.ms/vs/15/release/VC_redist.x86.exe).
 
 #### Echo all defines from props file during build
 Only necessary during FusionSDK.props file debugging, so not for ext devs.  
