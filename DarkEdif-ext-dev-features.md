@@ -115,6 +115,14 @@ If the setting is "debugonly", those changes will only apply during Debug and De
 For advanced C++ developers, you can add more static code analysis annotations to your project, so the analysis tool can look for more subtle mistakes (e.g. a missing error check), and understand your code better. Look into [SAL code annotation](https://docs.microsoft.com/en-us/cpp/code-quality/using-sal-annotations-to-reduce-c-cpp-code-defects?view=vs-2019), but be aware that it's MSVC compiler and so the annotations will not compile outside of Windows builds.  
 It is recommended to not use static code analysis constantly if you're on Windows XP, but as a pre-release run.
 
+#### Use multiprocessor compilation in debug builds
+`UseMultiProcessorCompilationInDebug = true|false`  
+False by default. Makes multiple compiler processes be run for a single project compilation, using all of the CPU during compilation.
+
+This is incompatible with Edit And Continue debugging, so it is off by default in debug builds, but enabled in release builds. If you are not using Edit and Continue, you can enable multiprocessor compilation.
+
+It should be noted that if you're compiling multiple projects/project configurations, with multiprocessor off, you will still get multiple compiler processes running, one for each project + project configuration.
+
 
 #### Echo all defines from props file during build
 Only necessary during FusionSDK.props file debugging, so not for ext devs.  
