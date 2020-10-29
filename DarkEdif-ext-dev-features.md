@@ -144,7 +144,7 @@ The VS Redistributable you need is based on your Visual Studio version, x86 vari
 
 These settings resulted in MFX file sizes of:  
 | **DarkEdif Template** 	| **Edittime** 	| **Runtime** 	|  | **Bluewing Client**   	| **Edittime** 	| **Runtime** 	|
-|-------------------	|----------	|---------	|- |---------              |---------      |---------          |
+|-------------------	|---------:	|--------:	|- |---------              |--------:      |--------:          |
 | speed             	|  311,808 	| 230,400 	|  | speed             	|  909,824 	| 846,848 	|
 | size              	|  275,456 	| 218,112 	|  | size              	|  835,072 	| 784,896 	|
 | size_redist       	|   90,624 	| 40,448  	|  | size_redist       	|  512,512 	| 461,312 	|
