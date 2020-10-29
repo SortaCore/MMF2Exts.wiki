@@ -142,6 +142,15 @@ The VS Redistributable you need is based on your Visual Studio version, x86 vari
 * VS 2019: Redistributable is [here](https://visualstudio.microsoft.com/downloads/) in downloads under Other Tools, or download directly [here](https://aka.ms/vs/16/release/VC_redist.x86.exe).  
 * VS 2017: Redistributable is [here](https://visualstudio.microsoft.com/vs/older-downloads/) under Other Tools, or download directly [here](https://aka.ms/vs/15/release/VC_redist.x86.exe).
 
+These settings resulted in MFX file sizes of:  
+| **DarkEdif Template** 	| **Edittime** 	| **Runtime** 	|  | **Bluewing Client**   	| **Edittime** 	| **Runtime** 	|
+|-------------------	|----------	|---------	|- |---------              |---------      |---------          |
+| speed             	|  311,808 	| 230,400 	|  | speed             	|  909,824 	| 846,848 	|
+| size              	|  275,456 	| 218,112 	|  | size              	|  835,072 	| 784,896 	|
+| size_redist       	|   90,624 	| 40,448  	|  | size_redist       	|  512,512 	| 461,312 	|
+
+The numbers are MFX size, in bytes.
+
 #### Echo all defines from props file during build
 Only necessary during FusionSDK.props file debugging, so not for ext devs.  
 `EchoAllDefinesFromPropsFileDuringBuild = true|false`  
