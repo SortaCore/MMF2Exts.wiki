@@ -8,6 +8,7 @@ It includes all the features of Edif and some extra, including:
 See Bluewing Server's [JSON](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Bluewing%20Server/DarkExt.json) for example; search for "French".
 * Properties defined in the JSON file  
 See [DarkEdif Template](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/DarkEdif%20Template/DarkExt.json) for properties available.
+* Smart properties - you can edit your object properties between extension versions. As long as you increment Extension::Version, it will "just work".
 * Error messages during Edif crash scenarios (e.g. missing actions)  
   Not every Edif crash is prevented, but quite a few are checked for at runtime.
 * Minified SDK  
@@ -37,6 +38,37 @@ The JSON minifier works like this:
 * Any other language bar the first one is stripped entirely  
   
 The PostMinify JSON is handled separately in [json.cpp](https://github.com/SortaCore/MMF2Exts/blob/master/DarkEdif/Lib/Shared/json.cpp) (see the end of the file) and is expected to be in minified format during Runtime compilation by the resource compiler.
+
+### Smart object properties
+Smart object properties are automatically active since SDK version 14, released July 2022.
+Smart properties store the type, name and data for properties in EDITDATA, and they convert by checking `Extension::Version` against the version number stored in the MFA file. When it does need converting, the system copies or converts to the new version as needed.
+Any object properties under the smart property system can be:
+* renamed – specify an OldTitle in the JSON to have old version's data copied to new version
+* reordered – data will be copied to new version with no extra fanfare
+* deleted – their old version's data will be discarded
+* added to – properties that only exist in the new version will be given their default values from the JSON's DefaultState.
+* have their type changed – there is some support for converting types to similar property types; for example, a numeric editbox to a numeric up-down control.
+
+It is **required** that you increment `Extension::Version` between changes in properties, or any changes in your own data you might store in the EDITDATA struct.
+During development of a new version, you should avoid saving any example MFAs you're using with the incremented Version lest you confuse the smart property system. For example, if you're creating a new version 3 to replace version 2, only save the MFA once you've finalized version 3's properties, as the MFA's version 3 property layout will be stored.
+If you're not changing the properties or EDITDATA at all for your new update, then you needn't increment `Extension::Version`, but be aware `Extension::Version` is also used by the DarkEdif update checker.
+
+There is also an converter to upgrade from the pre-smart property DarkEdif layout to the smart layout. If you choose to do this, increment `Extension::Version`, and don't rearrange the properties. This upgrade will fail if the properties are changed between the pre-smart and smart versions, as it expects the current JSON to match the pre-smart layout.
+As a side note, it is safe to update from version 2 with smart properties, to version 6 with smart properties, and so on. As long as the saved MFA version has smart properties, there is no data loss.
+
+In the extension's code, you can read the smart properties, but **only** inside the Extension constructor: 
+1. `edPtr->Props.GetPropertyStr("property title"sv)`  
+Newlines are CRLF on Windows and LF elsewhere.
+3. `edPtr->Props.IsPropChecked("property title"sv)`
+
+These functions will work on all platforms. In the Extension constructor, copy any values you need into the Extension class.
+
+You can also call these functions with property index, which is 0+ and includes any uneditable properties. Since properties can be moved, it's recommended you call the variants with property names instead.
+
+#### Disabling smart properties
+You can disable smart properties, and write/read properties from EDITDATA manually, by defining **NOPROPS** in project properties.
+This will still enable JSON properties, i.e. it will still generate the `PropData[]` used to populate Fusion's object property pane, but the handling of properties' data and checkboxes - as a bare minimum, `GetPropValue()`, `GetPropCheck()`, `SetPropValue()`, `SetPropCheck()` must be coded manually for each property by the extension developer, like in Edif and the older SDKs.
+
 
 ## Active features
 The following is a list of all features that must be activated by the extension developer.  
